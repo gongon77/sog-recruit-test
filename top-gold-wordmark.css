@@ -21,9 +21,9 @@ body[data-page="experienced"] .site-header .brand__wordmark {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  /* 明るいヘッダーでも読めるよう、細い茶色の縁と影を添える */
-  -webkit-text-stroke: .45px rgba(150, 102, 44, .8);
-  filter: drop-shadow(0 1px 1px rgba(98, 64, 26, .5)) drop-shadow(0 0 6px rgba(214, 162, 82, .3));
+  /* トップ画像のロゴと同じく、影で金色を浮かび上がらせる */
+  -webkit-text-stroke: 0;
+  filter: drop-shadow(0 1px 1px rgba(70, 44, 16, .75)) drop-shadow(0 2px 6px rgba(70, 44, 16, .22)) drop-shadow(0 0 10px rgba(232, 182, 98, .3));
 }
 
 body[data-page="experienced"] .site-header .brand--gold small {
@@ -35,7 +35,7 @@ body[data-page="experienced"] .site-header .brand--gold small {
 
 body[data-page="experienced"] .site-header .brand--gold:hover .brand__wordmark,
 body[data-page="experienced"] .site-header .brand--gold:focus-visible .brand__wordmark {
-  filter: drop-shadow(0 1px 1px rgba(98, 64, 26, .55)) drop-shadow(0 0 10px rgba(214, 162, 82, .5));
+  filter: drop-shadow(0 1px 1px rgba(70, 44, 16, .8)) drop-shadow(0 2px 6px rgba(70, 44, 16, .25)) drop-shadow(0 0 14px rgba(232, 182, 98, .5));
 }
 
 @media (max-width: 760px) {
