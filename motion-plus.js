@@ -20,11 +20,13 @@
     experienced: {
       heading: '.top-a-hero__copy h1',
       headingLine: true,
+      headingImpact: true,
+      brand: '.top-a-hero__copy .top-a-kicker',
       heroImg: '.top-a-hero__media img',
       heroBox: '.top-a-hero__visual',
       layerIn: '.top-a-hero__media',
       sparkleX: [4, 96],
-      before: ['.top-a-hero__copy .top-a-kicker'],
+      before: [],
       after: ['.top-a-hero__lead', '.top-a-hero__reward', '.top-a-hero__actions', '.top-a-hero__guide', '.top-hero-jump__button']
     },
     beginner: {
@@ -162,10 +164,27 @@
     };
     walk(heading);
     heading.setAttribute('aria-label', label); // 読み上げは元の一文のまま
-    const start = 0.5;
-    const step = Math.min(0.055, 1.2 / Math.max(chars.length, 1));
-    chars.forEach((span, i) => span.style.animationDelay = `${(start + i * step).toFixed(3)}s`);
-    headingEnd = start + chars.length * step;
+    if (config.headingImpact) {
+      // 1行目は軽やかに、強調部分（em）は一文字ずつ大きく飛び込ませる
+      const lead = chars.filter(span => !span.closest('em'));
+      const accent = chars.filter(span => span.closest('em'));
+      const leadStart = 0.45;
+      const leadStep = 0.05;
+      lead.forEach((span, i) => span.style.animationDelay = `${(leadStart + i * leadStep).toFixed(3)}s`);
+      const accentStart = leadStart + lead.length * leadStep + 0.35;
+      const accentStep = 0.12;
+      accent.forEach((span, i) => {
+        span.classList.add('mp-char--impact');
+        span.style.setProperty('--mp-impact-delay', `${(accentStart + i * accentStep).toFixed(3)}s`);
+        span.style.setProperty('--mp-glint-delay', `${(accentStart + accent.length * accentStep + 0.5 + i * 0.07).toFixed(3)}s`);
+      });
+      headingEnd = accentStart + accent.length * accentStep + 0.3;
+    } else {
+      const start = 0.5;
+      const step = Math.min(0.055, 1.2 / Math.max(chars.length, 1));
+      chars.forEach((span, i) => span.style.animationDelay = `${(start + i * step).toFixed(3)}s`);
+      headingEnd = start + chars.length * step;
+    }
     if (config.headingLine) heading.classList.add('mp-heading-line');
     heading.style.setProperty('--mp-heading-end', `${(headingEnd + 0.35).toFixed(2)}s`);
   }
@@ -182,6 +201,7 @@
     });
   };
   rise(config.before, 0.2, 0.12);
+  if (config.brand) document.querySelector(config.brand)?.classList.add('mp-brand-in');
   rise(config.after, headingEnd + 0.15, 0.13);
 
   /* 光の流れときらめき */

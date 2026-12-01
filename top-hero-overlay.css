@@ -252,7 +252,7 @@ body[data-page="experienced"] .top-a-hero__guide p strong {
 
   body[data-page="experienced"] .top-a-hero__inner {
     justify-content: center;
-    padding-bottom: 62px;
+    padding-bottom: 74px;
   }
 
   body[data-page="experienced"] .top-a-hero__copy {
@@ -260,24 +260,30 @@ body[data-page="experienced"] .top-a-hero__guide p strong {
     text-align: center;
   }
 
-  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 14px;
+  /* ブランド名を大きな金文字に */
+  body[data-page="experienced"] .top-a-hero .top-a-hero__copy .top-a-kicker {
+    display: block;
+    margin-bottom: 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.3rem, 6.3vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: .08em;
     white-space: nowrap;
+    color: #f6d393;
+    background-image:
+      linear-gradient(180deg, #fff6dc 0%, #f6d393 36%, #d6a252 60%, #fbe3ad 80%, #c58f45 100%),
+      linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%);
+    background-size: 100% 100%, 260% 100%;
+    background-position: 0 0, 160% 0;
+    background-repeat: no-repeat;
+    background-blend-mode: screen;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 5px rgba(25, 16, 13, .8)) drop-shadow(0 0 14px rgba(232, 182, 98, .3));
   }
-
-  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker::before,
-  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker::after {
-    flex: 0 0 22px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #f6d393);
-    content: "";
-  }
-
-  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker::after { background: linear-gradient(90deg, #f6d393, transparent); }
 
   body[data-page="experienced"] .top-a-hero__copy h1 {
     font-size: clamp(1.7rem, 7.5vw, 2.1rem);
@@ -303,11 +309,6 @@ body[data-page="experienced"] .top-a-hero__guide p strong {
   body[data-page="experienced"] .top-a-hero__lead {
     margin-top: 18px;
   }
-}
-
-@media (max-width: 400px) {
-  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker::before,
-  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker::after { content: none; }
 }
 
 @media (max-width: 360px) {
