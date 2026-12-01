@@ -243,3 +243,79 @@ body[data-page="experienced"] .top-a-hero__guide p strong {
   body[data-page="experienced"] .top-a-hero__guide .e-help-mascot { flex-basis: 120px; width: 120px; height: 144px; }
   body[data-page="experienced"] .top-a-hero__guide p { padding: 8px; font-size: .72rem; line-height: 1.65; }
 }
+
+/* スマホ：見出しを中央にそろえ、「見合う報酬を。」を一番大きく見せる */
+@media (max-width: 619px) {
+  body[data-page="experienced"] .top-a-hero__visual::after {
+    background: linear-gradient(0deg, rgba(34, 22, 17, .78), rgba(34, 22, 17, .42) 34%, rgba(34, 22, 17, .08) 62%, transparent 78%);
+  }
+
+  body[data-page="experienced"] .top-a-hero__inner {
+    justify-content: center;
+    padding-bottom: 62px;
+  }
+
+  body[data-page="experienced"] .top-a-hero__copy {
+    width: 100%;
+    text-align: center;
+  }
+
+  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    white-space: nowrap;
+  }
+
+  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker::before,
+  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker::after {
+    flex: 0 0 22px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #f6d393);
+    content: "";
+  }
+
+  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker::after { background: linear-gradient(90deg, #f6d393, transparent); }
+
+  body[data-page="experienced"] .top-a-hero__copy h1 {
+    font-size: clamp(1.7rem, 7.5vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: .04em;
+  }
+
+  body[data-page="experienced"] .top-a-hero__copy h1 em {
+    display: inline-block;
+    margin-top: .06em;
+    color: #f8d999;
+    font-size: clamp(2.45rem, 11.6vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: .03em;
+    text-shadow:
+      0 0 22px rgba(232, 182, 98, .45),
+      0 2px 14px rgba(25, 16, 13, .8),
+      0 1px 2px rgba(25, 16, 13, .9);
+  }
+
+  body[data-page="experienced"] .top-a-hero__lead {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker::before,
+  body[data-page="experienced"] .top-a-hero__copy .top-a-kicker::after { content: none; }
+}
+
+@media (max-width: 360px) {
+  body[data-page="experienced"] .top-a-hero__copy h1 { font-size: 1.6rem; }
+  body[data-page="experienced"] .top-a-hero__copy h1 em { font-size: 2.55rem; }
+}
+
+@media (max-width: 340px) {
+  body[data-page="experienced"] .top-a-hero__copy h1 { font-size: 1.45rem; }
+  body[data-page="experienced"] .top-a-hero__copy h1 em { font-size: 2.2rem; }
+}
