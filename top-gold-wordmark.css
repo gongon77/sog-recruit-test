@@ -16,21 +16,14 @@ body[data-page="experienced"] .site-header .brand__wordmark {
   line-height: 1.06;
   letter-spacing: .085em;
   color: #9a672e;
-  background: linear-gradient(
-    180deg,
-    #745021 0%,
-    #c48d45 13%,
-    #fff0bf 30%,
-    #9e642a 45%,
-    #e9c879 59%,
-    #7b4f20 79%,
-    #ba8743 100%
-  );
+  /* トップ画像の「SUPER OTONA GIRLS」と同じシャンパンゴールド */
+  background: linear-gradient(180deg, #fff6dc 0%, #f6d393 36%, #d6a252 60%, #fbe3ad 80%, #c58f45 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: .14px rgba(107, 68, 29, .6);
-  filter: drop-shadow(0 1px 0 rgba(255, 252, 242, .92));
+  /* 明るいヘッダーでも読めるよう、細い茶色の縁と影を添える */
+  -webkit-text-stroke: .45px rgba(150, 102, 44, .8);
+  filter: drop-shadow(0 1px 1px rgba(98, 64, 26, .5)) drop-shadow(0 0 6px rgba(214, 162, 82, .3));
 }
 
 body[data-page="experienced"] .site-header .brand--gold small {
@@ -42,7 +35,7 @@ body[data-page="experienced"] .site-header .brand--gold small {
 
 body[data-page="experienced"] .site-header .brand--gold:hover .brand__wordmark,
 body[data-page="experienced"] .site-header .brand--gold:focus-visible .brand__wordmark {
-  filter: drop-shadow(0 1px 1px rgba(151, 94, 28, .38));
+  filter: drop-shadow(0 1px 1px rgba(98, 64, 26, .55)) drop-shadow(0 0 10px rgba(214, 162, 82, .5));
 }
 
 @media (max-width: 760px) {
