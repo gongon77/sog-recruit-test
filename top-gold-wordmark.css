@@ -10,20 +10,21 @@ body[data-page="experienced"] .site-header .brand--gold {
 body[data-page="experienced"] .site-header .brand__wordmark {
   display: block;
   width: fit-content;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.18rem, 1.88vw, 1.56rem);
-  font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: .085em;
-  color: #9a672e;
-  /* トップ画像の「SUPER OTONA GIRLS」と同じシャンパンゴールド */
-  background: linear-gradient(180deg, #fff6dc 0%, #f6d393 36%, #d6a252 60%, #fbe3ad 80%, #c58f45 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  /* トップ画像のロゴと同じく、影で金色を浮かび上がらせる */
+}
+
+/* 未経験ページと同じ書体（明朝）・文字間で、色はページの見出しと同じ濃い茶色 */
+body[data-page="experienced"] .site-header .brand--gold .brand__wordmark {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: var(--top-a-cocoa, #493c35);
+  background: none;
+  -webkit-text-fill-color: currentColor;
   -webkit-text-stroke: 0;
-  filter: drop-shadow(0 1px 1px rgba(70, 44, 16, .75)) drop-shadow(0 2px 6px rgba(70, 44, 16, .22)) drop-shadow(0 0 10px rgba(232, 182, 98, .3));
+  filter: none;
+  transition: color .3s ease;
 }
 
 body[data-page="experienced"] .site-header .brand--gold small {
@@ -35,7 +36,7 @@ body[data-page="experienced"] .site-header .brand--gold small {
 
 body[data-page="experienced"] .site-header .brand--gold:hover .brand__wordmark,
 body[data-page="experienced"] .site-header .brand--gold:focus-visible .brand__wordmark {
-  filter: drop-shadow(0 1px 1px rgba(70, 44, 16, .8)) drop-shadow(0 2px 6px rgba(70, 44, 16, .25)) drop-shadow(0 0 14px rgba(232, 182, 98, .5));
+  color: #936a3e;
 }
 
 @media (max-width: 760px) {
